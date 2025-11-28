@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext traffic to local development servers -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">dd36d1509bc6.ngrok-free.app</domain>
+        <domain includeSubdomains="false">hello-acko-281319555566.asia-south1.run.app</domain>
+        <domain includeSubdomains="false">134.231.216.251</domain>
+        <domain includeSubdomains="false">49.36.243.166</domain>
+        <domain includeSubdomains="false">10.173.150.216</domain>
+        <domain includeSubdomains="false">192.168.31.9</domain>
+        <domain includeSubdomains="false">192.168.0.141</domain>
+        <domain includeSubdomains="false">10.245.32.16</domain>
+        <domain includeSubdomains="false">10.240.1.64</domain>
+        <domain includeSubdomains="false">192.168.193.181</domain>
+        <domain includeSubdomains="false">192.168.1.141</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">10.0.3.2</domain>
+    </domain-config>
+    
+    <!-- Allow HTTPS traffic to 100ms domains -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">100ms.live</domain>
+        <domain includeSubdomains="true">prod-init.100ms.live</domain>
+        <domain includeSubdomains="true">api.100ms.live</domain>
+        <domain includeSubdomains="true">init.100ms.live</domain>
+    </domain-config>
+</network-security-config> 

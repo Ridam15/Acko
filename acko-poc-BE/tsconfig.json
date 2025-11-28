@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // The version of JavaScript the compiler will output
+    "module": "commonjs", // The module system to use
+    "outDir": "./dist", // Where to output the compiled JavaScript
+    "rootDir": "./src", // Where the source TypeScript files are
+    "strict": true, // Enables all strict type-checking options
+    "esModuleInterop": true, // Allows better compatibility between CommonJS and ES Modules
+    "skipLibCheck": true, // Skips type checking of declaration files
+    "forceConsistentCasingInFileNames": true,
+    "sourceMap": true, // Helpful for debugging
+    "types": ["node", "jest"] // Include Node.js and Jest types
+  },
+  "include": ["src/**/*"], // Tells the compiler to only check the src folder
+  "exclude": ["node_modules", "dist", "tests/**/*"]
+}

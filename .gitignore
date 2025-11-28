@@ -1,0 +1,107 @@
+# ============================================
+# Acko Video Calling Platform - Root .gitignore
+# ============================================
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Compressed files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Generated documentation
+generated_docs/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Environment files (all subprojects)
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.backup
+
+# Credential files (all subprojects)
+*credentials*.json
+*serviceAccount*.json
+*firebase*.json
+*gcp*.json
+*google-credentials*.json
+
+# Node modules (all subprojects)
+node_modules/
+
+# Build outputs (all subprojects)
+dist/
+build/
+dist-ssr/
+
+# Package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Cache directories
+.cache/
+.parcel-cache/
+.eslintcache
+
+# OS specific
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# Subproject-specific ignores
+# (Each subproject has its own .gitignore)
+# ============================================
+
+# Backend (acko-poc-BE)
+acko-poc-BE/dist/
+acko-poc-BE/node_modules/
+acko-poc-BE/*.log
+acko-poc-BE/firebase-credentials.json
+acko-poc-BE/firestore-credentials.json
+acko-poc-BE/google-credentials.json
+
+# Web Frontend (acko_agent_frontend)
+acko_agent_frontend/dist/
+acko_agent_frontend/node_modules/
+acko_agent_frontend/*.log
+
+# Mobile App (100ms-React-Native)
+100ms-React-Native/node_modules/
+100ms-React-Native/android/build/
+100ms-React-Native/android/app/build/
+100ms-React-Native/.gradle/

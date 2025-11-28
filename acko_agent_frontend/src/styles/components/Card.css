@@ -1,0 +1,494 @@
+/* ========================================
+   CARD COMPONENT STYLES
+   Enhanced ACKO Card System
+   ======================================== */
+
+/* ========================================
+   BASE CARD STYLES
+   ======================================== */
+.card {
+  background: var(--surface-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  position: relative;
+  transition: all var(--transition-spring);
+  animation: fadeInUp var(--duration-500) ease-out;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-2xl);
+  border-color: var(--primary-color);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* ========================================
+   CARD VARIANTS
+   ======================================== */
+
+/* Elevated Card */
+.card-elevated {
+  box-shadow: var(--shadow-2xl);
+  border: none;
+}
+
+.card-elevated:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Outlined Card */
+.card-outlined {
+  background: transparent;
+  border: 2px solid var(--border-light);
+  box-shadow: none;
+}
+
+.card-outlined:hover {
+  border-color: var(--primary-color);
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Ghost Card */
+.card-ghost {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.card-ghost:hover {
+  background: var(--surface-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Colored Card */
+.card-primary {
+  background: linear-gradient(135deg, rgba(167, 107, 255, 0.1) 0%, rgba(255, 140, 102, 0.05) 100%);
+  border-color: rgba(255, 107, 53, 0.2);
+}
+
+.card-secondary {
+  background: linear-gradient(135deg, rgba(0, 74, 173, 0.1) 0%, rgba(41, 120, 246, 0.05) 100%);
+  border-color: rgba(0, 74, 173, 0.2);
+}
+
+.card-accent {
+  background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, rgba(51, 212, 184, 0.05) 100%);
+  border-color: rgba(0, 201, 167, 0.2);
+}
+
+/* ========================================
+   CARD HEADER
+   ======================================== */
+.card-header {
+  padding: var(--space-6) var(--space-6) var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-light);
+  background: linear-gradient(135deg, var(--surface-primary) 0%, var(--surface-secondary) 100%);
+  position: relative;
+  animation: fadeInDown var(--duration-500) ease-out;
+}
+
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--space-6);
+  right: var(--space-6);
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  animation: slideInLeft var(--duration-800) ease-out;
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  animation: fadeInLeft var(--duration-600) ease-out;
+}
+
+.card-subtitle {
+  margin: var(--space-1) 0 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  animation: fadeInLeft var(--duration-600) ease-out var(--duration-200);
+}
+
+/* ========================================
+   CARD BODY
+   ======================================== */
+.card-body {
+  padding: var(--space-6);
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-200);
+}
+
+.card-body:first-child {
+  padding-top: var(--space-6);
+}
+
+.card-body:last-child {
+  padding-bottom: var(--space-6);
+}
+
+/* ========================================
+   CARD FOOTER
+   ======================================== */
+.card-footer {
+  padding: var(--space-4) var(--space-6) var(--space-6) var(--space-6);
+  border-top: 1px solid var(--border-light);
+  background: linear-gradient(135deg, var(--surface-secondary) 0%, var(--surface-tertiary) 100%);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-300);
+}
+
+.card-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  right: var(--space-6);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--primary-color) 100%);
+  animation: slideInRight var(--duration-800) ease-out;
+}
+
+/* ========================================
+   CARD IMAGE
+   ======================================== */
+.card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-normal);
+}
+
+.card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.card-image-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-secondary);
+}
+
+.card-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-inverse);
+  font-weight: var(--font-bold);
+  font-size: var(--text-lg);
+}
+
+.card:hover .card-image-overlay {
+  opacity: 1;
+}
+
+/* ========================================
+   CARD ACTIONS
+   ======================================== */
+.card-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-400);
+}
+
+.card-actions-left {
+  justify-content: flex-start;
+}
+
+.card-actions-center {
+  justify-content: center;
+}
+
+.card-actions-right {
+  justify-content: flex-end;
+}
+
+.card-actions-space-between {
+  justify-content: space-between;
+}
+
+/* ========================================
+   CARD SIZES
+   ======================================== */
+
+/* Small Card */
+.card-sm {
+  max-width: 20rem;
+}
+
+.card-sm .card-header,
+.card-sm .card-body,
+.card-sm .card-footer {
+  padding: var(--space-4);
+}
+
+.card-sm .card-title {
+  font-size: var(--text-lg);
+}
+
+/* Large Card */
+.card-lg {
+  max-width: 40rem;
+}
+
+.card-lg .card-header,
+.card-lg .card-body,
+.card-lg .card-footer {
+  padding: var(--space-8);
+}
+
+.card-lg .card-title {
+  font-size: var(--text-2xl);
+}
+
+/* Full Width Card */
+.card-full {
+  width: 100%;
+}
+
+/* ========================================
+   CARD LAYOUTS
+   ======================================== */
+
+/* Horizontal Card */
+.card-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.card-horizontal .card-image-container {
+  width: 40%;
+  height: auto;
+}
+
+.card-horizontal .card-image {
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-horizontal .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ========================================
+   CARD STATES
+   ======================================== */
+
+/* Loading Card */
+.card-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Interactive Card */
+.card-interactive {
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-interactive:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-2xl);
+}
+
+.card-interactive:active {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========================================
+   CARD GRID
+   ======================================== */
+.card-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.card-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ========================================
+   CARD STACK
+   ======================================== */
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card-stack .card {
+  animation: slideInUp var(--duration-500) ease-out;
+}
+
+.card-stack .card:nth-child(1) { animation-delay: 0.1s; }
+.card-stack .card:nth-child(2) { animation-delay: 0.2s; }
+.card-stack .card:nth-child(3) { animation-delay: 0.3s; }
+.card-stack .card:nth-child(4) { animation-delay: 0.4s; }
+.card-stack .card:nth-child(5) { animation-delay: 0.5s; }
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-4);
+  }
+  
+  .card-horizontal {
+    flex-direction: column;
+  }
+  
+  .card-horizontal .card-image-container {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    margin: var(--space-2);
+  }
+  
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: var(--space-4);
+  }
+  
+  .card-title {
+    font-size: var(--text-lg);
+  }
+  
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  
+  .card-actions {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: var(--space-3);
+  }
+  
+  .card-title {
+    font-size: var(--text-base);
+  }
+  
+  .card-subtitle {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY ENHANCEMENTS
+   ======================================== */
+.card:focus-within {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.card-interactive:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    border-width: 2px;
+  }
+  
+  .card-outlined {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  
+  .card:hover {
+    transform: none;
+  }
+  
+  .card-image {
+    transition: none;
+  }
+  
+  .card:hover .card-image {
+    transform: none;
+  }
+}

@@ -1,0 +1,10 @@
+/* ========================================
+   SHARED STYLES INDEX
+   ACKO Design System - Main Entry Point
+   ======================================== */
+
+/* Import all shared styles in order */
+@import './variables.css';
+@import './reset.css';
+@import './animations.css';
+@import './utilities.css';

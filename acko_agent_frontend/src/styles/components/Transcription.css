@@ -1,0 +1,489 @@
+/* ========================================
+   TRANSCRIPTION COMPONENT STYLES
+   Enhanced ACKO Real-time Transcription
+   ======================================== */
+
+/* ========================================
+   TRANSCRIPTION SECTION
+   ======================================== */
+.transcription-section {
+  flex: 1;
+  min-width: 21.875rem;
+  max-width: 25rem;
+  animation: slideInRight var(--duration-500) ease-out;
+}
+
+/* ========================================
+   TRANSCRIPTION CONTAINER
+   ======================================== */
+.transcription-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  animation: scaleInBounce var(--duration-700) ease-out;
+}
+
+.transcription-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+  animation: slideInLeft var(--duration-1000) ease-out;
+}
+
+/* ========================================
+   TRANSCRIPTION HEADER
+   ======================================== */
+.transcription-header {
+  padding: var(--space-4);
+  border-bottom: 1px solid #444;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #333 0%, #2a2a2a 100%);
+  flex-shrink: 0;
+  position: relative;
+  animation: slideInDown var(--duration-500) ease-out;
+}
+
+.transcription-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+  animation: slideInRight var(--duration-800) ease-out;
+}
+
+.transcription-header h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  animation: fadeInLeft var(--duration-500) ease-out;
+}
+
+.transcription-header h3::before {
+  content: '  ';
+  font-size: var(--text-xl);
+  animation: bounceIn var(--duration-800) ease-out;
+}
+
+/* ========================================
+   TRANSCRIPTION CONTROLS
+   ======================================== */
+.transcription-controls {
+  display: flex;
+  gap: var(--space-2);
+  animation: fadeInRight var(--duration-500) ease-out;
+}
+
+.transcription-btn {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  transition: all var(--transition-normal);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.transcription-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.transcription-btn:hover::before {
+  left: 100%;
+}
+
+.transcription-btn.listening {
+  background: linear-gradient(135deg, var(--success-color) 0%, var(--success-light) 100%);
+  color: var(--text-inverse);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.transcription-btn.clear {
+  background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+  color: var(--text-inverse);
+}
+
+.transcription-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.transcription-btn:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   TRANSCRIPTION STATUS
+   ======================================== */
+.transcription-status {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid #444;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-sm);
+  background: linear-gradient(135deg, #333 0%, #2a2a2a 100%);
+  flex-shrink: 0;
+  animation: slideInDown var(--duration-500) ease-out var(--duration-200);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-semibold);
+  transition: all var(--transition-normal);
+}
+
+.status-indicator.active {
+  color: var(--success-color);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-indicator.inactive {
+  color: var(--danger-color);
+}
+
+.status-indicator::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.peer-count {
+  color: #aaa;
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   TRANSCRIPTION FEED
+   ======================================== */
+.transcription-feed {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  min-height: 0;
+  position: relative;
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-300);
+}
+
+/* Custom scrollbar styling */
+.transcription-feed::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transcription-feed::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: var(--radius-full);
+}
+
+.transcription-feed::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+}
+
+.transcription-feed::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-light) 0%, var(--accent-light) 100%);
+}
+
+/* ========================================
+   NO TRANSCRIPTS STATE
+   ======================================== */
+.no-transcripts {
+  text-align: center;
+  color: #aaa;
+  margin-top: var(--space-8);
+  animation: fadeIn var(--duration-500) ease-out;
+}
+
+.no-transcripts p {
+  margin: var(--space-2) 0;
+  font-size: var(--text-base);
+  color: #aaa;
+}
+
+.no-transcripts::before {
+  content: '📝';
+  font-size: var(--text-5xl);
+  display: block;
+  margin-bottom: var(--space-4);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ========================================
+   TRANSCRIPT ITEMS
+   ======================================== */
+.transcript-item {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  border-left: 4px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Unidentified speaker styling - removed orange styling, using confidence score instead */
+
+.transcript-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%); */
+  /* animation: shimmer 3s ease-in-out infinite; */
+  pointer-events: none;
+}
+/*
+.transcript-item:hover {
+  background: linear-gradient(135deg, #404040 0%, #303030 100%);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+.transcript-item.local {
+  border-left-color: var(--info-color);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+.transcript-item.remote {
+  border-left-color: var(--success-color);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.transcript-item.interim {
+  border-left-color: var(--warning-color);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+  opacity: 0.8;
+  animation: pulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
+} */
+
+/* ========================================
+   TRANSCRIPT HEADER
+   ======================================== */
+.transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+  animation: fadeInDown var(--duration-300) ease-out;
+}
+
+.speaker-name {
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.speaker-name::before {
+  content: '👤';
+  font-size: var(--text-xs);
+}
+
+.timestamp {
+  font-size: var(--text-xs);
+  color: #aaa;
+  font-family: var(--font-family-mono);
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(10px);
+}
+
+.confidence-score {
+  font-size: var(--text-xs);
+  color: #aaa;
+  margin-left: var(--space-2);
+  font-family: var(--font-family-mono);
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   TRANSCRIPT TEXT
+   ======================================== */
+.transcript-text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  word-wrap: break-word;
+  color: #e0e0e0;
+  animation: fadeInUp var(--duration-300) ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.interim-text {
+  font-style: italic;
+  opacity: 0.8;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.typing-indicator {
+  animation: blink 1.4s infinite;
+  margin-left: 2px;
+  color: var(--primary-color);
+  font-weight: var(--font-bold);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ========================================
+   ANIMATION ENHANCEMENTS
+   ======================================== */
+
+/* Staggered animation for multiple transcript items */
+.transcript-item:nth-child(1) { animation-delay: 0.1s; }
+.transcript-item:nth-child(2) { animation-delay: 0.2s; }
+.transcript-item:nth-child(3) { animation-delay: 0.3s; }
+.transcript-item:nth-child(4) { animation-delay: 0.4s; }
+.transcript-item:nth-child(5) { animation-delay: 0.5s; }
+.transcript-item:nth-child(6) { animation-delay: 0.6s; }
+.transcript-item:nth-child(7) { animation-delay: 0.7s; }
+.transcript-item:nth-child(8) { animation-delay: 0.8s; }
+.transcript-item:nth-child(9) { animation-delay: 0.9s; }
+.transcript-item:nth-child(10) { animation-delay: 1s; }
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1024px) {
+  .transcription-section {
+    min-width: auto;
+    max-width: none;
+    height: 18.75rem;
+  }
+  
+  .transcription-container {
+    height: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .transcription-header {
+    padding: var(--space-3);
+  }
+  
+  .transcription-header h3 {
+    font-size: var(--text-base);
+  }
+  
+  .transcription-controls {
+    gap: var(--space-1);
+  }
+  
+  .transcription-btn {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+  }
+  
+  .transcription-feed {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+  
+  .transcript-item {
+    padding: var(--space-2);
+  }
+  
+  .transcript-text {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .transcription-section {
+    height: 15rem;
+  }
+  
+  .transcription-header {
+    padding: var(--space-2);
+  }
+  
+  .transcription-feed {
+    padding: var(--space-2);
+  }
+  
+  .transcript-item {
+    padding: var(--space-2);
+  }
+  
+  .speaker-name {
+    font-size: var(--text-xs);
+  }
+  
+  .timestamp,
+  .confidence-score {
+    font-size: 10px;
+    padding: 2px var(--space-1);
+  }
+}

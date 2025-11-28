@@ -1,0 +1,548 @@
+/* ========================================
+   CONFERENCE COMPONENT STYLES
+   Enhanced ACKO Video Conference Layout
+   ======================================== */
+
+/* ========================================
+   CONFERENCE CONTAINER
+   ======================================== */
+.conference-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100vh;
+  width: 100vw;
+  padding: var(--space-4);
+  padding-top: calc(var(--space-4) + 80px); /* Account for fixed header */
+  box-sizing: border-box;
+  background: linear-gradient(135deg, 
+    var(--auth-bg-start) 0%, 
+    #c7d2fe 20%, 
+    #ddd6fe 40%, 
+    #e9d5ff 60%, 
+    #f3e8ff 80%, 
+    var(--auth-bg-end) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn var(--duration-500) ease-out;
+}
+
+.conference-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(167, 107, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  animation: float 30s ease-in-out infinite;
+}
+
+.conference-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 30%),
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 30%);
+  pointer-events: none;
+  animation: float 25s ease-in-out infinite reverse;
+}
+
+/* ========================================
+   CONFERENCE LAYOUT
+   ======================================== */
+.conference-layout {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 7.5rem);
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   VIDEO SECTION
+   ======================================== */
+.video-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--surface-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+  animation: scaleInBounce var(--duration-700) ease-out;
+}
+
+.video-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+  animation: slideInRight var(--duration-1000) ease-out;
+}
+
+/* ========================================
+   PEERS CONTAINER
+   ======================================== */
+.peers-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2);
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-200);
+}
+
+.peer-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--gray-900);
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-normal);
+  animation: scaleIn var(--duration-500) ease-out;
+}
+
+.peer-container:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-2xl);
+}
+
+/* ========================================
+   CONFERENCE MAIN CONTAINER
+   ======================================== */
+.conference-main-container {
+  display: flex !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  animation: scaleInBounce var(--duration-800) ease-out;
+  height: calc(100vh - 120px); /* Account for header and padding */
+  max-height: calc(100vh - 120px);
+}
+
+.conference-main-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 107, 53, 0.05) 50%, transparent 70%);
+  animation: shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ========================================
+   CONFERENCE LEFT PANEL
+   ======================================== */
+.conference-left-panel {
+  flex: 0.65 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  padding: var(--space-6) var(--space-4) !important;
+  overflow: hidden !important;
+  position: relative;
+  animation: slideInLeft var(--duration-700) ease-out;
+}
+
+.conference-left-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+  animation: slideInDown var(--duration-1000) ease-out;
+}
+
+/* ========================================
+   CONFERENCE RIGHT PANEL
+   ======================================== */
+.conference-right-panel {
+  flex: 0.35 !important;
+  background: var(--surface-primary) !important;
+  border-radius: var(--radius-2xl) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border-light) !important;
+  margin: var(--space-4) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 82vh;
+  position: relative;
+  animation: slideInRight var(--duration-700) ease-out;
+}
+
+.conference-right-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+  animation: slideInLeft var(--duration-1000) ease-out;
+}
+
+/* ========================================
+   VIDEO GRID
+   ======================================== */
+.conference-video-grid {
+  display: flex !important;
+  gap: var(--space-6) !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin-bottom: var(--space-8) !important;
+  flex-wrap: nowrap !important;
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-300);
+}
+
+.conference-video-tile {
+  width: 400px !important;
+  height: 400px !important; /* Reduced height to fit better */
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-radius: var(--radius-2xl) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1) !important;
+  transition: all var(--transition-normal) !important;
+  animation: scaleInBounce var(--duration-600) ease-out !important;
+}
+
+.conference-video-tile:hover {
+  transform: translateY(-4px) scale(1.01) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.conference-video-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(167, 107, 255, 0.1) 50%, transparent 70%);
+  animation: shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ========================================
+   VIDEO CONTAINER
+   ======================================== */
+.conference-video-container {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--gray-900) !important;
+  border-radius: var(--radius-xl) !important;
+}
+
+.conference-video-container video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  transform: scale(1.1) !important;
+  transition: transform var(--transition-normal) !important;
+}
+
+.conference-video-container:hover video {
+  transform: scale(1.05) !important;
+}
+
+/* ========================================
+   STATUS ICONS
+   ======================================== */
+.conference-video-container .status-icons {
+  z-index: 10 !important;
+  position: absolute !important;
+  top: var(--space-2) !important;
+  right: var(--space-2) !important;
+  display: flex !important;
+  gap: var(--space-1) !important;
+  animation: fadeInDown var(--duration-500) ease-out !important;
+}
+
+.conference-video-container .status-icon {
+  backdrop-filter: blur(8px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--radius-full) !important;
+  padding: var(--space-1) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  color: var(--text-inverse) !important;
+  font-size: var(--text-sm) !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.conference-video-container .status-icon:hover {
+  transform: scale(1.1) !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* ========================================
+   CONFERENCE CONTROLS
+   ======================================== */
+.conference-controls {
+  /* background-color: var(--surface-primary); */
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--space-6) !important;
+  width: 100% !important;
+  padding: var(--space-4) 0 !important;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-400);
+}
+
+.conference-controls > * {
+  flex-shrink: 0 !important;
+  min-width: 64px !important;
+}
+
+/* ========================================
+   CALL CONTROLS CONTAINER
+   ======================================== */
+.call-controls-container {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-6) !important;
+  width: 100% !important;
+  flex-wrap: nowrap !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-radius: var(--radius-2xl) !important;
+  padding: var(--space-4) !important;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.call-controls-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(167, 107, 255, 0.1), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.control-button-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  position: relative !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.control-button-wrapper:hover {
+  transform: translateY(-2px) scale(1.05) !important;
+}
+
+/* ========================================
+   PEER NAME
+   ======================================== */
+.peer-name {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
+  color: var(--text-inverse);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: fadeInUp var(--duration-500) ease-out;
+  transition: all var(--transition-normal);
+}
+
+.peer-name:hover {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 100%);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   END CALL BUTTON
+   ======================================== */
+.end-call-btn {
+  background: linear-gradient(135deg, var(--danger-color) 0%, var(--danger-light) 100%);
+  color: var(--text-inverse);
+  border: none;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  align-self: center;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp var(--duration-500) ease-out var(--duration-500);
+}
+
+.end-call-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.end-call-btn:hover::before {
+  left: 100%;
+}
+
+.end-call-btn:hover {
+  background: linear-gradient(135deg, var(--danger-dark) 0%, var(--danger-color) 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.end-call-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1024px) {
+  .conference-main-container {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  
+  .conference-left-panel {
+    flex: 1 !important;
+    min-height: auto !important;
+    padding: var(--space-4) !important;
+    height: auto !important;
+  }
+  
+  .conference-video-grid {
+    flex-direction: column !important;
+    gap: var(--space-4) !important;
+  }
+  
+  .conference-video-tile {
+    width: 280px !important;
+    height: 280px !important; /* Reduced height to fit better */
+  }
+  
+  .conference-controls {
+    gap: var(--space-4) !important;
+  }
+  
+  .call-controls-container {
+    gap: var(--space-4) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .conference-left-panel {
+    padding: var(--space-2) !important;
+  }
+  
+  .conference-video-tile {
+    width: 250px !important;
+    height: 250px !important; /* Reduced height to fit better */
+  }
+  
+  .conference-controls {
+    gap: var(--space-4) !important;
+    padding: var(--space-2) 0 !important;
+  }
+  
+  .call-controls-container {
+    gap: var(--space-4) !important;
+  }
+  
+  .control-button-wrapper {
+    min-width: 56px !important;
+    min-height: 56px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .conference-video-tile {
+    width: 200px !important;
+    height: 200px !important; /* Reduced height to fit better */
+  }
+  
+  .conference-controls {
+    gap: var(--space-2) !important;
+  }
+  
+  .call-controls-container {
+    gap: var(--space-2) !important;
+  }
+  
+  .control-button-wrapper {
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+}

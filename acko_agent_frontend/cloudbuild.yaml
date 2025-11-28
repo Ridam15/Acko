@@ -1,0 +1,15 @@
+steps:
+  # Docker Build
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 
+           'asia-south1-docker.pkg.dev/se-ps1-appdev/acko-mvp/frontend', 
+           '.']
+
+  # Docker Push
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 
+           'asia-south1-docker.pkg.dev/se-ps1-appdev/acko-mvp/frontend']
+
+# steps:
+# - name: 'gcr.io/cloud-builders/docker'
+#   args: ['build', '-t', 'asia-south1-docker.pkg.dev/se-ps1-appdev/acko-mvp/frontend', '.']

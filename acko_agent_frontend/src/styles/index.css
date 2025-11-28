@@ -1,0 +1,10 @@
+/* ========================================
+   MAIN STYLES INDEX
+   ACKO Design System - Complete Entry Point
+   ======================================== */
+
+/* Import shared styles first */
+@import './shared/index.css';
+
+/* Import component styles */
+@import './components/index.css';
